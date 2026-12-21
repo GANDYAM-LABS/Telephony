@@ -63,11 +63,8 @@ class IncomingSmsReceiver : BroadcastReceiver() {
      */
     private fun processIncomingSms(context: Context, smsList: List<SmsMessage>) {
         val messageMap = smsList.first().toMap()
-        smsList.forEachIndexed { index, smsMessage ->
-            if (index > 0) {
-                messageMap[MESSAGE_BODY] = (messageMap[MESSAGE_BODY] as String)
-                    .plus(smsMessage.messageBody.trim())
-            }
+        if (smsList.size > 1) {
+            messageMap[MESSAGE_BODY] = joinMessageParts(smsList.map { it.messageBody })
         }
         if (IncomingSmsHandler.isApplicationForeground(context)) {
             val args = HashMap<String, Any>()
